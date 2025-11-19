@@ -1,12 +1,12 @@
 "use server";
 
-import {
-  NewResourceParams,
-  insertResourceSchema,
-  resources,
-} from "@/lib/db/schema/resources";
 import fs from "fs";
 import path from "path";
+import {
+  insertResourceSchema,
+  type NewResourceParams,
+  resources,
+} from "@/lib/db/schema/resources";
 import { generateEmbeddings } from "../ai/embedding";
 import { db } from "../db";
 import { embeddings as embeddingsTable } from "../db/schema/embeddings";
@@ -44,10 +44,16 @@ type AlodokterEntry = {
 export const importAlodokterData = async () => {
   try {
     // Get the absolute path to the data file
-    const dataPath = path.join(process.cwd(), "data", "alodokter_psikologi_data.json");
+    const dataPath = path.join(
+      process.cwd(),
+      "data",
+      "alodokter_psikologi_data.json",
+    );
 
     // Read and parse the JSON file
-    const data = JSON.parse(fs.readFileSync(dataPath, "utf8")) as AlodokterEntry[];
+    const data = JSON.parse(
+      fs.readFileSync(dataPath, "utf8"),
+    ) as AlodokterEntry[];
 
     const results = [];
 
@@ -62,7 +68,7 @@ export const importAlodokterData = async () => {
       const embeddings = await generateEmbeddings(entry.content, {
         title: entry.title,
         url: entry.url,
-        source: "Alodokter"
+        source: "Alodokter",
       });
 
       // Store embeddings
