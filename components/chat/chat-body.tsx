@@ -13,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { memo, useEffect, useRef, useState, useCallback } from "react";
+import { memo, useEffect, useRef, useState, useCallback, RefObject } from "react";
 import { InfoBoxes } from "@/components/info-boxes";
 import { BlurFade } from "@/components/ui/blur-fade";
 
@@ -21,7 +21,7 @@ interface ChatBodyProps {
   allMessages: Message[];
   awaitingResponse: boolean;
   currentToolCall: string | undefined;
-  messagesEndRef: React.RefObject<HTMLDivElement>;
+  messagesEndRef: RefObject<HTMLDivElement | null>;
 }
 
 // Create a separate component for the empty state to avoid hydration issues

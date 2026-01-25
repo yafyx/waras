@@ -8,7 +8,7 @@ import { useState, useRef, useCallback, memo, useEffect } from "react";
 
 interface InputAreaProps {
   input: string;
-  textareaRef?: React.RefObject<HTMLTextAreaElement>;
+  textareaRef?: React.RefObject<HTMLTextAreaElement | null>;
   handleInputChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
   onFormSubmit: (
     e:
